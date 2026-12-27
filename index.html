@@ -6,6 +6,8 @@
 .footer-brand{grid-area:brand;display:flex;flex-direction:column;align-items:flex-start;justify-self:start;gap:7px;min-width:0}
 
 .footer-brand .brand-tagline{display:block;margin:0;color:#e3edf1;font:600 11px/1.35 "DM Sans",sans-serif;letter-spacing:.15px;white-space:normal}
+/* Reverse the footer logo only; screen blending removes its inverted dark background against navy. */
+.footer-brand .logo-image{filter:invert(1);mix-blend-mode:screen}
 .footlinks{grid-area:links;display:flex;justify-content:flex-end;gap:12px 22px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#e3edf1}
 .footlinks a:hover{color:#7ed5d8}
 .copyright{grid-area:copy;border-top:1px solid #365064;padding-top:17px;font-size:11px;color:#c0d0d9}
