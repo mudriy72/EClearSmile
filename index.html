@@ -91,9 +91,9 @@ h1 span{color:#006d78!important}
   .foot { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Light footer: display the original full-color logo without filters. */
+/* Light footer: blend the white logo canvas into the gray footer while retaining the original artwork colors. */
 footer{background:#eef1f2!important;color:#263f52!important}
-.footer-brand .logo-image{filter:none!important;mix-blend-mode:normal!important}
+.footer-brand .logo-image{filter:none!important;mix-blend-mode:multiply!important}
 .footer-brand .brand-tagline{color:#263f52!important}
 .footlinks{color:#102b43!important}
 .footlinks a:hover{color:#006d78!important}
