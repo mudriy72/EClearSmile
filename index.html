@@ -46,10 +46,10 @@ h1 span{color:#006d78!important}
 .copyright{color:#526675!important}
 @media(max-width:800px){.photo{left:0!important;background-image:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.9) 13%,rgba(255,255,255,.05) 62%),url('https://sunnysidedental.net/generaldentistry.jpg')!important;background-position:center center!important}}
 
-/* Hero photo: use a real img element so the image is loaded and visible */
-.hero{background:#fff!important;position:relative!important}
-.hero-image{position:absolute!important;display:block!important;top:0!important;right:0!important;width:59%!important;height:100%!important;object-fit:cover!important;object-position:center 38%!important;z-index:0!important}
-.hero:after{content:"";position:absolute;inset:0 0 0 34%;z-index:1;pointer-events:none;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.88) 16%,rgba(255,255,255,.08) 58%,transparent 100%)}
+/* Main family photo: keep the selected image, restore natural contrast, and protect headline legibility. */
+.hero{background:#fff!important;position:relative!important;min-height:610px!important;isolation:isolate}
+.hero-image{position:absolute!important;display:block!important;top:0!important;right:0!important;width:64%!important;height:100%!important;object-fit:cover!important;object-position:center 36%!important;filter:contrast(1.13) saturate(1.08) brightness(1.015)!important;z-index:0!important}
+.hero:after{content:"";position:absolute;inset:0 0 0 28%;z-index:1;pointer-events:none;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.94) 13%,rgba(255,255,255,.62) 31%,rgba(255,255,255,.12) 58%,transparent 76%)}
 .hero .wrap{position:relative;z-index:2}
 .hero-copy{max-width:610px!important}
 h1,h2,h3{color:#071d31!important}
@@ -58,11 +58,11 @@ h1 span{color:#006d78!important}
 .brand,.links,.plain-link{color:#071d31!important}
 .btn{background:#006d78!important;color:#fff!important}
 @media(max-width:800px){
- .hero{display:block!important;min-height:0!important;padding-bottom:0!important}
- .hero-image{position:relative!important;width:100%!important;height:320px!important;object-fit:cover!important;object-position:center 35%!important}
+ .hero{display:flex!important;flex-direction:column!important;min-height:0!important;padding-bottom:0!important}
+ .hero-image{position:relative!important;order:0!important;width:100%!important;height:350px!important;object-fit:cover!important;object-position:center 34%!important;filter:contrast(1.12) saturate(1.08) brightness(1.015)!important}
  .hero:after{display:none!important}
- .hero .wrap{position:relative!important}
- .hero-copy{padding:48px 0 34px!important}
+ .hero .wrap{position:relative!important;order:1!important}
+ .hero-copy{padding:42px 0 34px!important}
 }
 
 /* Header and footer use the same undistorted logo box and tagline styling. */
