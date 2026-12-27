@@ -62,6 +62,41 @@ h1 span{color:#006d78!important}
  .hero .wrap{position:relative!important}
  .hero-copy{padding:48px 0 34px!important}
 }
+
+/* One shared logo treatment: header and footer must render identically. */
+header .logo-image,
+footer .logo-image {
+  display: block !important;
+  width: 280px !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 78px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  aspect-ratio: auto !important;
+  transform: none !important;
+  flex: none !important;
+}
+header .brand-tagline,
+footer .brand-tagline {
+  display: block !important;
+  margin: 0 0 0 3px !important;
+  font: 700 12px/1.25 "DM Sans", sans-serif !important;
+  letter-spacing: .2px !important;
+  white-space: normal !important;
+}
+@media (max-width: 650px) {
+  header .logo-image,
+  footer .logo-image {
+    width: 220px !important;
+    max-height: 62px !important;
+  }
+  header .brand-tagline,
+  footer .brand-tagline {
+    font-size: 10px !important;
+  }
+}
+
 </style></head><body>
 <header class="top"><div class="wrap nav"><a class="brand" href="#home" aria-label="E-Clear Smile home"><img class="logo-image" src="IMG_9176.png?v=0163b467" alt="E-Clear Smile"><span class="brand-tagline">Going Extra Mile for Your Perfect Smile.</span></a><nav class="links"><a href="#approach">Our approach</a><a href="#care">Treatment options</a><a href="#retainers">Retainers</a><a href="#contact">Contact</a></nav><a class="btn" href="#care">Explore care</a></div></header>
 <main id="home"><section class="hero"><img class="hero-image" src="https://www.paynw.com/hs-fs/hubfs/AI-Generated%20Media/Images/194053559369.jpeg?height=942&name=194053559369.jpeg&width=1364" alt="Front-facing portrait of parents and their two children, all smiling at the camera"><div class="wrap"><div class="hero-copy"><div class="eyebrow">A brighter approach to orthodontics</div><h1>Going Extra Mile<br>for Your <span>Perfect Smile.</span></h1><p>Orthodontic care for the whole family, focused on healthy smiles, facial balance, and confidence at every age.</p><div class="hero-actions"><a class="btn" href="#care">Explore treatment options</a></div><div style="margin-top:18px"><a class="plain-link" href="#approach">Discover our approach&nbsp; ↗</a></div><div class="trust">Thoughtful care <b>•</b> Modern innovation <b>•</b> Every smile matters</div></div></div></section>
