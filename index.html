@@ -7,7 +7,7 @@
 
 .footer-brand .brand-tagline{display:block;margin:0;color:#e3edf1;font:600 11px/1.35 "DM Sans",sans-serif;letter-spacing:.15px;white-space:normal}
 /* Reverse the footer logo only; screen blending removes its inverted dark background against navy. */
-.footer-brand .logo-image{filter:invert(1);mix-blend-mode:screen}
+
 .footlinks{grid-area:links;display:flex;justify-content:flex-end;gap:12px 22px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#e3edf1}
 .footlinks a:hover{color:#7ed5d8}
 .copyright{grid-area:copy;border-top:1px solid #365064;padding-top:17px;font-size:11px;color:#c0d0d9}
@@ -91,8 +91,13 @@ h1 span{color:#006d78!important}
   .foot { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Footer-only reversed logo; cache-busted so browsers fetch the current asset. */
+.footer-brand .logo-image {
+  filter: invert(1) hue-rotate(180deg) !important;
+  mix-blend-mode: screen !important;
+}
 </style></head><body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#home" aria-label="E-Clear Smile home"><img class="logo-image" src="IMG_9176.png?v=0163b467" alt="E-Clear Smile"><span class="brand-tagline">Going Extra Mile for Your Perfect Smile.</span></a><nav class="links"><a href="#approach">Our approach</a><a href="#care">Treatment options</a><a href="#retainers">Retainers</a><a href="#contact">Contact</a></nav><a class="btn" href="#care">Explore care</a></div></header>
+<header class="top"><div class="wrap nav"><a class="brand" href="#home" aria-label="E-Clear Smile home"><img class="logo-image" src="IMG_9176.png?v=footer-reverse-20261227" alt="E-Clear Smile"><span class="brand-tagline">Going Extra Mile for Your Perfect Smile.</span></a><nav class="links"><a href="#approach">Our approach</a><a href="#care">Treatment options</a><a href="#retainers">Retainers</a><a href="#contact">Contact</a></nav><a class="btn" href="#care">Explore care</a></div></header>
 <main id="home"><section class="hero"><img class="hero-image" src="https://www.paynw.com/hs-fs/hubfs/AI-Generated%20Media/Images/194053559369.jpeg?height=942&name=194053559369.jpeg&width=1364" alt="Front-facing portrait of parents and their two children, all smiling at the camera"><div class="wrap"><div class="hero-copy"><div class="eyebrow">A brighter approach to orthodontics</div><h1>Going Extra Mile<br>for Your <span>Perfect Smile.</span></h1><p>Orthodontic care for the whole family, focused on healthy smiles, facial balance, and confidence at every age.</p><div class="hero-actions"><a class="btn" href="#care">Explore treatment options</a></div><div style="margin-top:18px"><a class="plain-link" href="#approach">Discover our approach&nbsp; ↗</a></div><div class="trust">Thoughtful care <b>•</b> Modern innovation <b>•</b> Every smile matters</div></div></div></section>
 <section class="section" id="patients"><div class="wrap"><div class="heading"><div class="eyebrow">Orthodontic care for real life</div><h2>A healthier, more confident smile at every age.</h2><p>Explore thoughtful orthodontic care for children, teens, and adults, along with options to protect your results.</p></div><div class="cards"><article class="card"><small>Growing smiles</small><h3>Give developing smiles a thoughtful start.</h3><p>Explore early orthodontic guidance and treatment options for children and teens, with attention to healthy development and long-term results.</p><a href="#care">Explore growing-smile care&nbsp; →</a><i class="orb"></i></article><article class="card alt"><small>Adult smiles</small><h3>Make a change that feels right for you.</h3><p>Modern orthodontic options can help adults pursue a healthier, more confident smile with a plan shaped around individual needs.</p><a href="#care">Explore adult treatment&nbsp; →</a><i class="orb"></i></article></div></div></section>
 <section class="innovation" id="approach"><div class="wrap two"><div class="visual" aria-label="Abstract visual representing precision orthodontic technology"><div class="spark">✧</div><label>Precision • Thoughtful design • Innovation</label></div><div class="copy"><div class="eyebrow">Care meets innovation</div><h2>Modern orthodontics. A more thoughtful experience.</h2><p>Great results begin with understanding the whole smile. We bring together digital planning, carefully considered treatment options, and a patient-centered approach.</p><div class="features"><div class="feature">Individualized treatment planning</div><div class="feature">Modern clear-aligner solutions</div><div class="feature">Digital-first workflows</div><div class="feature">Care across every stage</div></div><a class="plain-link" href="#care">Learn about our care philosophy&nbsp; ↗</a></div></div></section>
