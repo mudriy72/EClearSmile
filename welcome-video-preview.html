@@ -15,7 +15,9 @@ h1{font:700 clamp(28px,5vw,40px)/1.15 "Manrope",Arial,sans-serif;letter-spacing:
 p{margin:0;color:var(--muted)}
 .player{position:relative;width:min(100%,420px);margin:0 auto;background:#071d31;overflow:hidden;aspect-ratio:9/16}
 video{display:block;width:100%;height:100%;object-fit:contain;background:#071d31}
-.play-overlay{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(7,29,49,.12);cursor:pointer}
+.poster-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.poster-image[hidden]{display:none}
+.play-overlay{position:absolute;inset:0;display:grid;place-items:center;border:0;background:transparent;cursor:pointer}
 .play-overlay[hidden]{display:none}
 .play-icon{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;box-shadow:0 5px 25px #0005}
 .play-icon svg{width:28px;height:28px;margin-left:4px}
@@ -34,6 +36,7 @@ video{display:block;width:100%;height:100%;object-fit:contain;background:#071d31
 <source src="https://pub-933faad26db4404b9f6a0010252a01c0.r2.dev/E-Clear-Smile-Welcome-Captions-final.mp4" type="video/mp4">
 Your browser does not support HTML video.
 </video>
+<img class="poster-image" id="posterImage" src="IMG_3647.jpeg" alt="Dr. Oleg Eisenstein">
 <button class="play-overlay" id="playButton" type="button" aria-label="Play welcome video">
 <span class="play-icon" aria-hidden="true">
 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5c0-.8.9-1.3 1.6-.9l10 6.5a1.1 1.1 0 0 1 0 1.8l-10 6.5c-.7.5-1.6-.1-1.6-.9z"/></svg>
@@ -45,11 +48,12 @@ Your browser does not support HTML video.
 <script>
 const video=document.getElementById('welcomeVideo');
 const playButton=document.getElementById('playButton');
+const posterImage=document.getElementById('posterImage');
 playButton.addEventListener('click',async()=>{
-  try{await video.play();playButton.hidden=true;}
+  try{await video.play();posterImage.hidden=true;playButton.hidden=true;}
   catch(error){playButton.hidden=false;}
 });
-video.addEventListener('play',()=>{playButton.hidden=true;});
+video.addEventListener('play',()=>{posterImage.hidden=true;playButton.hidden=true;});
 video.addEventListener('ended',()=>{playButton.hidden=false;});
 video.addEventListener('pause',()=>{if(!video.ended)playButton.hidden=false;});
 </script>
