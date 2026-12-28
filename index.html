@@ -151,10 +151,11 @@ footer{background:#eef1f2!important;color:#263f52!important}
    <p>Get to know the orthodontist who will personally guide your care—from your first visit through every step of your treatment.</p>
   </div>
   <div class="welcome-video-frame">
-   <video id="welcomeVideo" controls playsinline preload="metadata" poster="IMG_3647.jpeg" aria-label="Meet Dr. E | E-Clear Smile">
+   <video id="welcomeVideo" controls playsinline preload="metadata" aria-label="Meet Dr. E | E-Clear Smile">
     <source src="https://pub-933faad26db4404b9f6a0010252a01c0.r2.dev/E-Clear-Smile-Welcome-Captions-final.mp4" type="video/mp4">
     Your browser does not support HTML video.
    </video>
+   <img class="welcome-poster-image" id="welcomePosterImage" src="IMG_3647.jpeg" alt="Dr. Oleg Eisenstein" />
    <button class="welcome-play-overlay" id="welcomePlayButton" type="button" aria-label="Play welcome video">
     <span class="welcome-play-icon" aria-hidden="true">▶</span>
    </button>
@@ -173,12 +174,13 @@ footer{background:#eef1f2!important;color:#263f52!important}
 (function(){
  const video=document.getElementById('welcomeVideo');
  const playButton=document.getElementById('welcomePlayButton');
- if(!video||!playButton)return;
+ const posterImage=document.getElementById('welcomePosterImage');
+ if(!video||!playButton||!posterImage)return;
  playButton.addEventListener('click',async()=>{
-  try{await video.play();playButton.hidden=true;}
+  try{await video.play();posterImage.hidden=true;playButton.hidden=true;}
   catch(error){playButton.hidden=false;}
  });
- video.addEventListener('play',()=>{playButton.hidden=true;});
+ video.addEventListener('play',()=>{posterImage.hidden=true;playButton.hidden=true;});
  video.addEventListener('ended',()=>{playButton.hidden=false;});
  video.addEventListener('pause',()=>{if(!video.ended)playButton.hidden=false;});
 })();
@@ -199,7 +201,9 @@ footer{background:#eef1f2!important;color:#263f52!important}
 .welcome-video-section .heading{margin-bottom:22px}
 .welcome-video-section .heading h2{margin:12px 0}
 .welcome-video-frame{position:relative;width:min(100%,420px);margin:0 auto;overflow:hidden;border:0;border-radius:0;background:#071d31;box-shadow:none;aspect-ratio:9/16}
-.welcome-video-frame video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#071d31}
+.welcome-video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#071d31}
+.welcome-poster-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;display:block}
+.welcome-poster-image[hidden]{display:none}
 .welcome-play-overlay{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(7,29,49,.12);cursor:pointer}
 .welcome-play-overlay[hidden]{display:none}
 .welcome-play-icon{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#006d78;color:#fff;font-size:30px;padding-left:4px;box-shadow:0 5px 25px #0005}
