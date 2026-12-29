@@ -33,24 +33,36 @@
 
 <script>
 (function(){
-  document.querySelectorAll('.manufacturing-video-shell').forEach(function(shell){
-    var video=shell.querySelector('video');
-    if(!video)return;
-    var previewReady=false;
-    function showPreviewFrame(){
-      if(previewReady||!isFinite(video.duration)||video.duration<=0)return;
-      previewReady=true;
-      video.pause();
-      var previewTime=Math.min(1.5,Math.max(0.25,video.duration*0.08));
-      try{video.currentTime=previewTime;}catch(e){}
+  document.querySelectorAll('.manufacturing-video-shell video').forEach(function(video){
+    var previewStarted=false;
+    var originalMuted=video.muted;
+    function preparePreview(){
+      if(previewStarted||!isFinite(video.duration)||video.duration<=0||video.readyState<2)return;
+      previewStarted=true;
+      var previewTime=Math.min(1.2,Math.max(0.4,video.duration*0.08));
+      function presentFrame(){
+        video.muted=true;
+        var playPromise=video.play();
+        if(playPromise&&typeof playPromise.then==='function'){
+          playPromise.then(function(){
+            if(typeof video.requestVideoFrameCallback==='function'){
+              video.requestVideoFrameCallback(function(){
+                video.pause();
+                video.muted=originalMuted;
+              });
+            }else{
+              setTimeout(function(){video.pause();video.muted=originalMuted;},180);
+            }
+          }).catch(function(){video.muted=originalMuted;});
+        }else{
+          video.muted=originalMuted;
+        }
+      }
+      video.addEventListener('seeked',presentFrame,{once:true});
+      try{video.currentTime=previewTime;}catch(e){video.muted=originalMuted;}
     }
-    video.addEventListener('loadedmetadata',showPreviewFrame,{once:true});
-    video.addEventListener('loadeddata',showPreviewFrame,{once:true});
-    video.addEventListener('seeked',function(){video.pause();});
-    video.addEventListener('playing',function(){shell.classList.add('is-playing');});
-    video.addEventListener('pause',function(){shell.classList.remove('is-playing');});
-    video.addEventListener('ended',function(){shell.classList.remove('is-playing');});
-    if(video.readyState>=1)showPreviewFrame();
+    video.addEventListener('loadeddata',preparePreview,{once:true});
+    if(video.readyState>=2)preparePreview();
   });
 })();
 </script>
