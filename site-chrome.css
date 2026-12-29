@@ -18,3 +18,18 @@ footer .footlinks a:hover{color:#006d78!important}
 footer .copyright{grid-area:copy!important;width:100%!important;border-top:1px solid #d8e3e7!important;padding-top:14px!important;font-size:11px!important;color:#526675!important}
 @media(max-width:900px){.top .wrap.nav{gap:12px!important;flex-wrap:wrap!important;padding:12px 0!important}.top .links{gap:8px 14px!important}.top .links a{font-size:12px!important}}
 @media(max-width:650px){.top .wrap.nav{width:calc(100% - 36px)!important;align-items:flex-start!important;flex-direction:column!important;gap:10px!important}.top .logo-image{width:220px!important;height:60px!important}.top .brand-tagline{font-size:10px!important}.top .links{justify-content:flex-start!important;gap:8px 14px!important}.top .links a{font-size:11px!important}footer .wrap.foot{width:calc(100% - 36px)!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"brand" "links" "copy"!important;row-gap:20px!important}footer .footlinks{justify-content:flex-start!important;gap:12px 18px!important}}
+
+
+/* Consistent office address and text-only contact details in every site footer. */
+footer .wrap.foot{grid-template-areas:"brand links" "contact contact" "copy copy"!important}
+footer .footer-contact{grid-area:contact!important;display:flex!important;align-items:flex-start!important;gap:34px!important;flex-wrap:wrap!important;padding:18px 0 2px!important;border-top:1px solid #d8e3e7!important;color:#263f52!important;font-size:13px!important;line-height:1.55!important}
+footer .footer-contact>div{display:flex!important;align-items:baseline!important;gap:9px!important;flex-wrap:wrap!important}
+footer .footer-contact strong{font-weight:700!important;color:#102b43!important}
+footer .footer-contact span{color:#263f52!important}
+footer .footer-contact a{color:#005762!important;font-weight:700!important;text-decoration:underline!important;text-underline-offset:3px!important}
+footer .footer-contact a:hover{color:#006d78!important}
+@media(max-width:650px){
+ footer .wrap.foot{grid-template-areas:"brand" "links" "contact" "copy"!important}
+ footer .footer-contact{flex-direction:column!important;gap:12px!important;padding-top:16px!important}
+ footer .footer-contact>div{align-items:flex-start!important;gap:6px 9px!important}
+}
