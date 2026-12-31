@@ -1,0 +1,8 @@
+# Production crawling rules; hosting access controls still required for private previews.
+User-agent: *
+Allow: /
+Disallow: /welcome-video-preview.html
+Disallow: /ecosystem.html
+Disallow: /professionals/
+Disallow: /smilecontinuity/
+Sitemap: https://eclearsmile.com/sitemap.xml
