@@ -77,4 +77,15 @@
  video.addEventListener('ended',()=>{playButton.hidden=false;});
  video.addEventListener('pause',()=>{if(!video.ended)playButton.hidden=false;});
 })();
+</script><script>
+(function(){
+ const nav=document.querySelector('.compact-nav');if(!nav)return;
+ const menus=Array.from(nav.querySelectorAll('details'));
+ const closeAll=()=>menus.forEach(d=>{d.open=false});
+ menus.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)menus.forEach(other=>{if(other!==d)other.open=false})}));
+ document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))closeAll()});
+ window.addEventListener('scroll',closeAll,{passive:true});
+ nav.addEventListener('click',e=>{if(e.target.closest('a'))closeAll()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=menus.find(d=>d.open);closeAll();if(active)active.querySelector('summary').focus()}});
+})();
 </script></body></html>
