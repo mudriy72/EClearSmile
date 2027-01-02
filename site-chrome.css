@@ -111,3 +111,18 @@ footer .footer-contact a:hover{color:#006d78!important}
 @media(max-width:380px){
  .top .links{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(4,42px)!important}
 }
+
+/* Compact responsive patient navigation */
+.top .wrap.nav:has(.compact-nav){display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-areas:"brand links home"!important;gap:12px!important;min-height:96px!important;padding:10px 0!important}
+.top .compact-nav{grid-area:links;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:7px}
+.top .compact-nav a,.top .compact-nav summary,.top .wrap.nav:has(.compact-nav) .home-nav{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:auto!important;min-height:38px!important;padding:8px 12px!important;border:1px solid #087f8c;border-radius:22px;background:#f0f9fa;color:#071d31!important;font:700 12px/1.2 Arial,sans-serif!important;text-decoration:none!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;box-sizing:border-box}
+.top .compact-nav details{position:relative;margin:0}
+.top .compact-nav summary{cursor:pointer;list-style:none}
+.top .compact-nav summary::-webkit-details-marker{display:none}
+.top .compact-nav summary::after{content:" ▾";margin-left:5px}
+.top .compact-nav .nav-panel{position:absolute;right:0;top:calc(100% + 6px);z-index:1000;background:#fff;border:1px solid #b9d5d9;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:5px;box-shadow:0 8px 20px #071d3120}
+.top .compact-nav .nav-panel a{justify-content:flex-start;border:0;border-radius:6px;background:#f4f9fa}
+.top .compact-nav a:focus-visible,.top .compact-nav summary:focus-visible{outline:3px solid #087f8c;outline-offset:3px}
+footer .footlinks a{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+@media(max-width:1050px){.top .wrap.nav:has(.compact-nav){grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand home" "links links"!important;min-height:0!important}.top .compact-nav{justify-content:center}.top .wrap.nav:has(.compact-nav) .home-nav{grid-area:home;justify-self:end}.top .wrap.nav:has(.compact-nav) .brand{grid-area:brand;min-width:0}.top .wrap.nav:has(.compact-nav) .logo-image{max-width:100%!important;height:54px!important}.top .wrap.nav:has(.compact-nav) .brand-tagline{font-size:10px!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important}}
+@media(max-width:650px){.top .wrap.nav:has(.compact-nav){width:calc(100% - 24px)!important;gap:8px!important}.top .compact-nav{gap:5px}.top .compact-nav a,.top .compact-nav summary{padding:8px 9px!important;font-size:11px!important}.top .compact-nav .nav-panel{position:fixed;left:12px;right:12px;top:auto;margin-top:5px}.top .compact-nav .desktop-extra{display:none!important}}
